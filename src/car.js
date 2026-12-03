@@ -165,8 +165,8 @@ export function initCar({ canvas, stage, hotspotLayer, onZone, onProgress, onRea
       const el = document.createElement('button');
       el.className = 'hotspot';
       el.type = 'button';
-      el.setAttribute('aria-label', `Scan zone: ${ZONES[key].title}`);
-      el.innerHTML = `<span>${ZONES[key].code} · ${ZONES[key].title}</span>`;
+      el.setAttribute('aria-label', `Car area: ${ZONES[key].title}`);
+      el.innerHTML = `<span>${ZONES[key].title}</span>`;
       el.addEventListener('click', () => {
         Object.values(hotspotEls).forEach((h) => h.classList.remove('active'));
         el.classList.add('active');

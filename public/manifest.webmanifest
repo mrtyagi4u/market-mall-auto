@@ -1,11 +1,11 @@
-{
-  "name": "Market Mall Auto — Service OS",
-  "short_name": "MMA Service",
-  "description": "Book, diagnose, track and approve repairs at Market Mall Auto Service, Saskatoon.",
+﻿{
+  "name": "Market Mall Auto Service (concept demo)",
+  "short_name": "MMA demo",
+  "description": "Concept demo of a digital service desk for Market Mall Auto Service, Saskatoon.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#07090b",
-  "theme_color": "#07090b",
+  "background_color": "#0b0e10",
+  "theme_color": "#0b0e10",
   "icons": [
     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]

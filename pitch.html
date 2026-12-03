@@ -1,141 +1,118 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Pitch · Market Mall Auto × Process Factory</title>
+  <title>The Current Gap · Market Mall Auto Service</title>
+  <meta name="description" content="A short proposal for Market Mall Auto Service: what changes for drivers, what could be automated behind the counter, and what it could cost." />
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#07090b" />
+  <meta name="theme-color" content="#0b0e10" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="The Current Gap · Market Mall Auto Service" />
+  <meta property="og:description" content="What changes for drivers, what it saves the shop, and what it could cost." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
-<body class="pitch">
-  <div class="grain" aria-hidden="true"></div>
+<body class="gap-page">
+  <a class="skip" href="#customers">Skip to content</a>
+
   <header class="hud">
-    <a href="/" class="brand"><span class="brand-mark">MM</span><span class="brand-text">The Pitch<small>Market Mall Auto × Process Factory</small></span></a>
-    <a href="/" class="btn btn-aurora"><span class="hide-sm">Open the </span>live build →</a>
+    <a href="/" class="brand" aria-label="Market Mall Auto Service, back to the customer demo">
+      <span class="brand-mark" aria-hidden="true">MM</span>
+      <span class="brand-text">The Current Gap<small>Proposal for Market Mall Auto Service</small></span>
+    </a>
+    <div class="hud-status">
+      <a class="btn btn-ghost" href="/">Try the customer demo</a>
+    </div>
   </header>
 
-  <main>
-    <section class="p-hero">
-      <p class="eyebrow mono">For Dennis, Jordan &amp; the Market Mall Auto family</p>
-      <h1>You're busy.<br /><span class="outline">Let's keep it</span><br />that way.</h1>
-      <p class="lede">Fifty years of word-of-mouth built this shop. This isn't about replacing that — it's about making sure the next generation of Saskatoon drivers hears it, too. Here's what that looks like, and what it's worth.</p>
+  <main id="top" class="gap">
+    <section class="gap-hero">
+      <p class="eyebrow">Proposal · for review</p>
+      <h1>The Current Gap</h1>
+      <p class="gap-lede">Your current website stays at <a href="https://mmas.pro/" rel="noopener">mmas.pro</a>. This is a separate proposal: a customer-facing service desk plus a few automations behind the counter. It's built to mean fewer phone calls and clearer approvals.</p>
+      <p class="gap-note">Takes about a minute to read. Everything here is a starting point to agree together; none of it is a quote.</p>
     </section>
 
-    <section class="section">
-      <p class="eyebrow mono">01 / Brochure vs. business tool</p>
-      <h2>Same shop.<br />Different century.</h2>
-      <div class="versus">
-        <div class="vs-col old">
-          <p class="mono label">TODAY · MMAS.PRO</p>
-          <ul>
-            <li>Lists services and a phone number</li>
-            <li>Booking = call during business hours</li>
-            <li>"Is this noise serious?" → customer guesses or calls</li>
-            <li>Inspection findings explained over the phone</li>
-            <li>Paper punch card in the glovebox</li>
-            <li>No reason to come back to the site</li>
-          </ul>
+    <section class="gap-block" id="customers" aria-labelledby="h-customers">
+      <h2 id="h-customers"><span data-icon="wrench"></span>What changes for customers</h2>
+      <ul class="gap-list">
+        <li><strong>From symptom to booking request.</strong> A driver can describe the problem after hours and send the shop useful details. The shop confirms the appointment.</li>
+        <li><strong>See the issue before saying yes.</strong> Photos and item-by-item approvals could cut callbacks and give the shop a clearer record of what was authorized.</li>
+        <li><strong>Come back when service is due.</strong> Maintenance reminders can help win repeat work. The Saskatoon winter tools make the advice locally useful, from cold starts to winter tires.</li>
+      </ul>
+      <a class="gap-link" href="/#decoder">See the symptom check in the demo →</a>
+    </section>
+
+    <section class="gap-block" id="counter" aria-labelledby="h-counter">
+      <h2 id="h-counter"><span data-icon="calendar"></span>What we could automate behind the counter</h2>
+      <ul class="gap-list">
+        <li><strong>Staff hours and payroll prep.</strong> Approve timesheets, flag overtime, export to your existing payroll system, and reduce re-entry. Payroll itself stays where it is.</li>
+        <li><strong>Scheduling and front desk.</strong> Match job requests to bay and staff capacity; reduce phone tag, gaps and no-shows.</li>
+        <li><strong>Parts and purchasing.</strong> Track low stock and parts tied to jobs; cut rush buys, duplicate orders and jobs delayed for parts.</li>
+        <li><strong>Job costs and invoicing.</strong> Compare quoted and actual labour and parts; spot missed charges and jobs where margin slips.</li>
+        <li><strong>Follow-ups and owner dashboard.</strong> See unconfirmed jobs, pending approvals, overdue work and repeat-service opportunities in one place.</li>
+      </ul>
+    </section>
+
+    <section class="gap-block" id="cost" aria-labelledby="h-cost">
+      <h2 id="h-cost">What it could cost</h2>
+      <div class="cost-grid">
+        <div class="cost">
+          <p class="cost-amt"><span class="mono">≈ C$1,000</span> one time</p>
+          <p>Customer-facing website, with launch scope agreed together.</p>
         </div>
-        <div class="vs-col new">
-          <p class="mono label">NEW · SERVICE OS</p>
-          <ul>
-            <li>3D vehicle scan + symptom decoder qualifies the job before the call</li>
-            <li>30-second booking, 24/7 — even at 11pm when the car won't start</li>
-            <li>Live cold-weather index turns -30°C into battery and tire bookings</li>
-            <li>VIN decode + recall check builds trust and captures the vehicle</li>
-            <li>Photo inspections with one-tap approvals while the car is on the hoist</li>
-            <li>Digital punch card + mileage reminders bring them back</li>
-          </ul>
+        <div class="cost">
+          <p class="cost-amt"><span class="mono">≈ C$5,000</span> one time</p>
+          <p>Optional first set of agreed shop automations. Reuses your existing systems where possible.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <p class="eyebrow mono">02 / Why bother, if the bays are full?</p>
-      <h2>Word of mouth<br />moved online.</h2>
-      <div class="facts">
-        <figure class="fact">
-          <b>64%</b>
-          <figcaption>of service customers want photo or video evidence with inspection results — but only 26% of mass-market customers get it.<cite>J.D. Power, via Solera, 2026</cite></figcaption>
-        </figure>
-        <figure class="fact">
-          <b>~2×</b>
-          <figcaption>approval rate on recommended work: 25–35% when explained by phone vs. 55–70% with photo inspections sent by text.<cite>Auto Shop Base, DVI benchmarks 2026</cite></figcaption>
-        </figure>
-        <figure class="fact">
-          <b>+$65</b>
-          <figcaption>average gain per repair order reported by service departments using multimedia inspection tools.<cite>Cox Automotive, via Solera</cite></figcaption>
-        </figure>
-      </div>
-      <blockquote class="own-words">
-        <p>"It took me a while after moving to Saskatoon to find a reliable auto service shop. I'm very glad <mark>I did my research</mark> and found this gem."</p>
-        <cite>— Ohad Okon, your own Google review. New arrivals don't ask a neighbour; they search. Whoever looks most trustworthy online gets the first visit — and you're great at keeping people once they come in.</cite>
-      </blockquote>
-    </section>
-
-    <section class="section">
-      <p class="eyebrow mono">03 / Every feature earns its keep</p>
-      <h2>Built for the till,<br />not the trophy shelf.</h2>
-      <div class="ftable">
-        <div class="frow head mono"><span>MODULE</span><span>WHAT THE CUSTOMER GETS</span><span>WHAT THE SHOP GETS</span></div>
-        <div class="frow"><span>Symptom Decoder</span><span>A straight answer at midnight, not a forum rabbit hole</span><span>Pre-qualified jobs with notes, fewer "just asking" calls</span></div>
-        <div class="frow"><span>Prairie Cold Index</span><span>"My battery has 38% cranking power right now?"</span><span>Weather-triggered battery, tire and block-heater bookings</span></div>
-        <div class="frow"><span>My Garage (VIN + recalls)</span><span>Recall check and a maintenance roadmap, free</span><span>Vehicle data captured before arrival; scheduled return visits</span></div>
-        <div class="frow"><span>Live Tracker + photo approvals</span><span>Sees the worn pad, approves from work</span><span>Higher approval rates, less phone tag, faster bay turnover</span></div>
-        <div class="frow"><span>24/7 booking</span><span>Books in 30 seconds, gets calendar + text</span><span>Captures the after-hours demand that currently goes to whoever answers</span></div>
-        <div class="frow"><span>Digital punch card</span><span>Can't lose it, gets reminded</span><span>Repeat oil changes — the doorway to every bigger job</span></div>
-      </div>
-    </section>
-
-    <section class="section roi">
-      <p class="eyebrow mono">04 / Run your own numbers</p>
-      <h2>What's it worth<br /><span class="aurora-text">to Market Mall Auto?</span></h2>
-      <div class="roi-grid">
-        <form class="console" id="roiForm">
-          <label class="rng"><span>Vehicles through the bays per week <b data-for="cars"></b></span><input type="range" id="cars" min="20" max="200" step="5" value="70" /></label>
-          <label class="rng"><span>Visits where the tech finds extra work <b data-for="found"></b></span><input type="range" id="found" min="10" max="80" step="5" value="40" /></label>
-          <label class="rng"><span>Average recommended work <b data-for="recAvg"></b></span><input type="range" id="recAvg" min="100" max="1200" step="25" value="350" /></label>
-          <label class="rng"><span>Approval rate today (phone) <b data-for="appNow"></b></span><input type="range" id="appNow" min="10" max="70" step="1" value="30" /></label>
-          <label class="rng"><span>Approval rate with photo inspections <b data-for="appNew"></b></span><input type="range" id="appNew" min="20" max="85" step="1" value="50" /></label>
-          <label class="rng"><span>New online bookings per week <b data-for="newBook"></b></span><input type="range" id="newBook" min="0" max="30" step="1" value="4" /></label>
-          <label class="rng"><span>Average first-visit ticket <b data-for="ticket"></b></span><input type="range" id="ticket" min="60" max="800" step="10" value="220" /></label>
-        </form>
-        <div class="roi-out">
-          <p class="mono label">ESTIMATED ADDITIONAL REVENUE</p>
-          <div class="roi-big"><span id="roiMonth">$0</span><small>/ month</small></div>
-          <div class="roi-split">
-            <div><span class="mono">FROM PHOTO APPROVALS</span><b id="roiDvi">$0</b></div>
-            <div><span class="mono">FROM NEW CUSTOMERS</span><b id="roiNew">$0</b></div>
-            <div><span class="mono">PER YEAR</span><b id="roiYear">$0</b></div>
-          </div>
-          <p class="fineprint">Defaults are deliberately conservative — the approval lift is set below the published 55–70% range. Gross revenue, before parts and labour. Plug in your own numbers.</p>
+        <div class="cost">
+          <p class="cost-amt"><span class="mono">≈ C$300</span> / month</p>
+          <p>Hosting, monitoring, updates and routine support for the website and agreed automations.</p>
         </div>
       </div>
+      <p class="gap-fine">Approximate figures. Monthly support covers routine work, not unlimited changes, software subscriptions or messaging fees. Included work, third-party fees and extras are confirmed before any quote. There's no checkout and nothing here is a binding offer.</p>
+
+      <div class="example">
+        <p class="eyebrow">Worked example, not a forecast</p>
+        <p class="example-sum"><span class="mono">3 hrs/week × C$30/hr ≈ C$390/month</span> of staff time freed</p>
+        <p class="gap-fine">That's time value: hours staff can spend on paid work instead of re-entry and phone tag. It only becomes a cash saving if actual labour costs drop.</p>
+      </div>
+
+      <details class="calc" id="calc">
+        <summary>Run your own numbers</summary>
+        <p class="gap-fine">Every input is an example. Replace it with your own figures.</p>
+        <div class="calc-grid">
+          <label>Staff hours saved per week <input type="number" id="cHours" min="0" step="0.5" value="3" inputmode="decimal" /></label>
+          <label>Staff cost per hour (C$) <input type="number" id="cRate" min="0" step="1" value="30" inputmode="decimal" /></label>
+          <label>Extra jobs per month <input type="number" id="cJobs" min="0" step="1" value="2" inputmode="numeric" /></label>
+          <label>Average job value (C$) <input type="number" id="cTicket" min="0" step="10" value="250" inputmode="decimal" /></label>
+          <label>Contribution after direct costs (%) <input type="number" id="cMargin" min="0" max="100" step="1" value="40" inputmode="numeric" /></label>
+        </div>
+        <dl class="calc-out" aria-live="polite">
+          <div><dt>Staff time value / month</dt><dd class="mono" id="oTime">—</dd><dd class="calc-help">Hours × cost × 52 ÷ 12. Time value, not cash.</dd></div>
+          <div><dt>Gross sales from extra jobs / month</dt><dd class="mono" id="oGross">—</dd><dd class="calc-help">Jobs × average job value, before any costs.</dd></div>
+          <div><dt>Contribution from extra jobs / month</dt><dd class="mono" id="oContrib">—</dd><dd class="calc-help">Gross sales × contribution %, after parts and direct labour.</dd></div>
+          <div><dt>Monthly support fee</dt><dd class="mono">C$300</dd><dd class="calc-help">For comparison. One-time costs not included.</dd></div>
+        </dl>
+      </details>
     </section>
 
-    <section class="section">
-      <p class="eyebrow mono">05 / Low-risk rollout</p>
-      <h2>Start small.<br />Prove it. Grow it.</h2>
-      <div class="phases">
-        <article class="phase"><span class="mono">PHASE 1 · WEEKS 1–2</span><h3>Launch</h3><p>New site live on mmas.pro. Booking requests land as texts and email. Google Business Profile linked. Nothing changes in the shop.</p></article>
-        <article class="phase"><span class="mono">PHASE 2 · MONTH 2</span><h3>Show, don't tell</h3><p>Photo inspections and text approvals, connected to the shop management system you already use. Techs snap, customers tap.</p></article>
-        <article class="phase"><span class="mono">PHASE 3 · MONTH 3+</span><h3>AI front desk</h3><p>An after-hours assistant answers "can you fit me in?" by text and voice, books into real availability, and hands off to Dennis in the morning.</p></article>
+    <section class="gap-block gap-close" aria-labelledby="h-next">
+      <h2 id="h-next">Next step</h2>
+      <p class="gap-lede">Review which shop workflows would be worth automating first.</p>
+      <div class="gap-ctas">
+        <a class="btn btn-amber" href="/">Try the customer demo</a>
       </div>
-      <div class="p-cta">
-        <a href="/" class="btn btn-aurora">Walk through the live build →</a>
-        <a href="/#tracker" class="btn btn-ghost">Jump to photo approvals</a>
-      </div>
-      <p class="fineprint">Prototype notes: pricing ranges, inspection items and tracker messages are illustrative and will be set by the shop. Recall data comes from NHTSA's public API and is confirmed against Transport Canada in person. Weather by Open-Meteo.</p>
     </section>
   </main>
 
-  <footer class="foot-base mono" style="padding:2rem var(--pad)">
-    <span>Prepared by Process Factory · processfactory.dev</span>
-    <span>Sources: <a href="https://www.solera.com/blog/digital-vehicle-inspections-build-trust-and-speed-approvals/" target="_blank" rel="noopener">Solera / J.D. Power / Cox Automotive</a> · <a href="https://autoshopbase.com/blog/digital-vehicle-inspection-benefits-2026" target="_blank" rel="noopener">Auto Shop Base</a></span>
+  <footer class="footer gap-foot">
+    <div class="foot-base">
+      <span>Prepared by Process Factory Automations Limited for Market Mall Auto Service, Saskatoon. Proposal for review; not a quote.</span>
+      <span>The current shop website remains <a href="https://mmas.pro/" rel="noopener">mmas.pro</a>.</span>
+    </div>
   </footer>
 
   <script type="module" src="/src/pitch.js"></script>

@@ -3,259 +3,232 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Market Mall Auto Service · Saskatoon's Service OS</title>
-  <meta name="description" content="Saskatoon's family-owned auto service centre for 50+ years. Diagnose symptoms, check recalls, book in 30 seconds, and approve repairs with photo proof. Red Seal techs. Open 7 days." />
-  <meta name="theme-color" content="#07090b" />
+  <title>Market Mall Auto Service · Saskatoon (concept demo)</title>
+  <meta name="description" content="Concept demo of a digital service desk for Market Mall Auto Service in Saskatoon: symptom check, winter readiness, vehicle file, photo approvals and booking requests." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0b0e10" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-  <meta property="og:title" content="Market Mall Auto · Your car, read like an X-ray." />
-  <meta property="og:description" content="Diagnose, book, track and approve repairs — Saskatoon's family garage, rebuilt for the next 50 years." />
+  <meta property="og:title" content="Market Mall Auto Service · concept demo" />
+  <meta property="og:description" content="Describe a car problem, see what to do next, and walk through a booking request and photo-based repair approval." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "AutoRepair",
-    "name": "Market Mall Auto Service",
-    "telephone": "+1-306-374-9022",
-    "address": { "@type": "PostalAddress", "streetAddress": "2355 Preston Ave S", "addressLocality": "Saskatoon", "addressRegion": "SK", "postalCode": "S7J 2G1", "addressCountry": "CA" },
-    "geo": { "@type": "GeoCoordinates", "latitude": 52.1095, "longitude": -106.6276 },
-    "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:30", "closes": "18:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "18:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "17:00" }
-    ],
-    "url": "https://marketmallauto.processfactory.dev"
-  }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
+  <a class="skip" href="#decoder">Skip to symptom check</a>
 
-  <!-- ============ HUD BAR ============ -->
   <header class="hud">
-    <a href="#top" class="brand" aria-label="Market Mall Auto home">
-      <span class="brand-mark">MM</span>
-      <span class="brand-text">Market Mall Auto<small>Service OS · Saskatoon</small></span>
+    <a href="#top" class="brand" aria-label="Market Mall Auto Service, back to top">
+      <span class="brand-mark" aria-hidden="true">MM</span>
+      <span class="brand-text">Market Mall Auto Service<small>Saskatoon · concept demo</small></span>
     </a>
     <nav class="hud-nav" aria-label="Primary">
-      <a href="#decoder">Diagnose</a>
+      <a href="#decoder">Symptom check</a>
       <a href="#cold">Cold Index</a>
       <a href="#garage">My Garage</a>
-      <a href="#tracker">Live Tracker</a>
+      <a href="#tracker">Repair approvals</a>
       <a href="#services">Services</a>
     </nav>
     <div class="hud-status">
-      <span class="pill" id="openPill"><i class="dot"></i><span id="openText">Checking hours…</span></span>
-      <span class="pill mono" id="tempPill">YXE —°C</span>
-      <a class="btn btn-amber" href="#book">Book now</a>
+      <span class="pill hide-sm" id="tempPill">Saskatoon <span class="mono" id="tempVal">—°C</span></span>
+      <a class="btn btn-amber" href="#book"><span data-icon="calendar"></span>Request booking</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- ============ HERO ============ -->
     <section class="hero" id="hero">
-      <div class="hero-canvas" id="carStage" aria-label="Interactive 3D vehicle scan. Choose a zone to diagnose.">
+      <div class="hero-canvas" id="carStage" aria-label="Interactive 3D vehicle. Choose an area of the car to learn about it.">
         <canvas id="carCanvas"></canvas>
         <div class="hotspots" id="hotspots"></div>
-        <div class="scan-readout mono" id="scanReadout">
-          <div>SCAN <b id="scanPct">000</b>%</div>
-          <div>ZONES <b>06</b></div>
-          <div>TECH <b>RED SEAL</b></div>
-        </div>
-        <div class="loader mono" id="carLoader">Initializing scan bay<span class="blink">_</span></div>
+        <div class="loader" id="carLoader">Loading 3D view…</div>
       </div>
 
       <div class="hero-copy">
-        <p class="eyebrow mono reveal">Est. Saskatoon · 50+ years · Family owned</p>
-        <h1 class="reveal">Your car,<br /><span class="outline">read like</span><br />an x-ray.</h1>
-        <p class="lede reveal">Tap any glowing zone on the car. Tell us what you hear, feel or smell. Get a straight answer, an honest range, and a bay booked — before you've even called.</p>
+        <p class="eyebrow reveal">Preston Ave S · Saskatoon</p>
+        <h1 class="reveal">Tell us what<br />your car is doing.<br /><span class="accent">We'll take it from there.</span></h1>
+        <p class="lede reveal">Tap an area of the car, or describe the noise, shake or smell. See what it might be, how soon to deal with it, and send the shop a booking request with the details.</p>
         <div class="hero-cta reveal">
-          <a href="#decoder" class="btn btn-aurora">Diagnose my car</a>
-          <a href="tel:+13063749022" class="btn btn-ghost">306.374.9022</a>
+          <a href="#decoder" class="btn btn-aurora"><span data-icon="wrench"></span>Check a symptom</a>
+          <a href="tel:+13063749022" class="btn btn-ghost">Call 306.374.9022</a>
         </div>
       </div>
 
       <aside class="zone-panel" id="zonePanel" aria-live="polite" hidden>
-        <button class="zone-close" id="zoneClose" aria-label="Close zone panel">×</button>
-        <p class="mono eyebrow" id="zoneCode">ZONE —</p>
+        <button class="zone-close" id="zoneClose" aria-label="Close">×</button>
+        <p class="eyebrow">Area of the car</p>
         <h3 id="zoneTitle">—</h3>
         <p id="zoneBody">—</p>
         <div class="zone-chips" id="zoneChips"></div>
-        <a href="#book" class="btn btn-amber btn-sm" id="zoneBook">Book this check</a>
+        <a href="#book" class="btn btn-amber btn-sm" id="zoneBook"><span data-icon="calendar"></span>Request a booking</a>
       </aside>
     </section>
 
-    <!-- ============ TICKER ============ -->
     <div class="ticker" aria-hidden="true">
-      <div class="ticker-track mono">
-        <span>50+ YEARS IN SASKATOON</span><i>◆</i><span>RED SEAL CERTIFIED</span><i>◆</i><span>12 MONTH / 24,000 KM WARRANTY</span><i>◆</i><span>FREE SHUTTLE</span><i>◆</i><span>OPEN 7 DAYS</span><i>◆</i><span>NOTHING DONE WITHOUT YOUR OK</span><i>◆</i>
-        <span>50+ YEARS IN SASKATOON</span><i>◆</i><span>RED SEAL CERTIFIED</span><i>◆</i><span>12 MONTH / 24,000 KM WARRANTY</span><i>◆</i><span>FREE SHUTTLE</span><i>◆</i><span>OPEN 7 DAYS</span><i>◆</i><span>NOTHING DONE WITHOUT YOUR OK</span><i>◆</i>
+      <div class="ticker-track">
+        <span>Brakes</span><i>/</i><span>Tires &amp; seasonal swaps</span><i>/</i><span>Alignments</span><i>/</i><span>Batteries</span><i>/</i><span>Diagnostics</span><i>/</i><span>Oil changes</span><i>/</i><span>Suspension</span><i>/</i><span>Pre-purchase inspections</span><i>/</i>
+        <span>Brakes</span><i>/</i><span>Tires &amp; seasonal swaps</span><i>/</i><span>Alignments</span><i>/</i><span>Batteries</span><i>/</i><span>Diagnostics</span><i>/</i><span>Oil changes</span><i>/</i><span>Suspension</span><i>/</i><span>Pre-purchase inspections</span><i>/</i>
       </div>
     </div>
 
-    <!-- ============ SYMPTOM DECODER ============ -->
     <section class="section decoder" id="decoder">
       <div class="section-head">
-        <p class="eyebrow mono">01 / Symptom Decoder</p>
+        <p class="eyebrow">Symptom check</p>
         <h2>Describe it like you'd<br />tell a friend.</h2>
-        <p class="sub">"Grinding when I brake." "Shakes at 100 on Circle Drive." "Smells sweet after I park." Our triage engine translates real-world symptoms into likely causes, urgency and an honest price range — reviewed by a Red Seal tech when you book.</p>
+        <p class="sub">"Grinding when I brake." "Shakes at 100 on Circle Drive." "Won't start after a cold night." Get general guidance on how urgent it might be and what to do next. This isn't a diagnosis; the shop inspects the car before recommending any work.</p>
       </div>
 
-      <div class="decoder-grid">
-        <div class="console">
-          <label for="symptomInput" class="mono console-label">&gt; WHAT'S YOUR CAR DOING?</label>
-          <textarea id="symptomInput" rows="3" placeholder="e.g. squealing noise when I brake, and the steering wheel shakes on the highway"></textarea>
-          <div class="chips" id="symptomChips"></div>
-          <button class="btn btn-aurora" id="decodeBtn">Run triage ↵</button>
-          <p class="fineprint">Guidance only — a technician confirms everything in person, and nothing is ever done without your approval.</p>
-        </div>
-        <div class="results" id="decoderResults" aria-live="polite">
-          <div class="results-empty mono">
-            <div class="radar"><span></span></div>
-            AWAITING INPUT…
+      <div class="console triage" id="triagePanel">
+        <form id="triageForm" class="triage-state" novalidate>
+          <fieldset class="chip-set">
+            <legend>Pick anything that sounds familiar</legend>
+            <div class="chips" id="symptomChips"></div>
+          </fieldset>
+          <label for="symptomInput" class="field-label">Or describe it in your own words</label>
+          <textarea id="symptomInput" rows="3" aria-describedby="triageError triageNote" placeholder="e.g. squealing when I brake, and the steering wheel shakes on the highway"></textarea>
+          <p class="field-error" id="triageError" role="alert" hidden></p>
+          <div class="triage-actions">
+            <button class="btn btn-aurora" type="submit">See next steps</button>
+            <p class="fineprint" id="triageNote">General guidance only, not a diagnosis. If the car feels unsafe to drive, stop somewhere safe and call for help.</p>
           </div>
+        </form>
+
+        <div id="triageResult" class="triage-state" hidden>
+          <p class="eyebrow">Next steps · general guidance</p>
+          <span class="urg" id="triageBadge"></span>
+          <h3 id="triageHeading" tabindex="-1"></h3>
+          <p class="triage-next" id="triageNext"></p>
+          <div class="triage-actions" id="triageActions"></div>
+          <div id="triageCauses"></div>
+          <p class="fineprint" id="triageEcho"></p>
+          <button type="button" class="btn btn-ghost" id="triageEdit">← Change symptoms</button>
         </div>
       </div>
     </section>
 
-    <!-- ============ COLD INDEX ============ -->
     <section class="section cold" id="cold">
-      <div class="cold-aurora" aria-hidden="true"></div>
       <div class="section-head">
-        <p class="eyebrow mono">02 / Prairie Cold Index · live</p>
+        <p class="eyebrow">Prairie Cold Index · live weather</p>
         <h2>Saskatoon winters<br />don't negotiate.</h2>
       </div>
       <div class="cold-grid">
         <div class="cold-big">
-          <p class="mono label">RIGHT NOW AT MARKET MALL · SASKATOON</p>
-          <div class="temp" id="coldTemp">--<sup>°C</sup></div>
+          <p class="label">Right now in Saskatoon</p>
+          <div class="temp mono" id="coldTemp">--<sup>°C</sup></div>
           <p class="mono" id="coldFeels">Feels like --°C · wind -- km/h</p>
-          <div class="cold-verdict" id="coldVerdict">Reading the prairie…</div>
+          <div class="cold-verdict" id="coldVerdict">Loading the forecast…</div>
         </div>
         <div class="gauges">
           <div class="gauge">
-            <svg viewBox="0 0 120 120"><circle class="g-bg" cx="60" cy="60" r="50"/><circle class="g-fg" id="gBattery" cx="60" cy="60" r="50"/></svg>
-            <div class="gauge-val"><b id="gBatteryVal">--%</b><span>battery cranking power left</span></div>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g-bg" cx="60" cy="60" r="50"/><circle class="g-fg" id="gBattery" cx="60" cy="60" r="50"/></svg>
+            <div class="gauge-val"><span data-icon="battery"></span><b class="mono" id="gBatteryVal">--%</b><span>approx. battery cranking power vs. summer</span></div>
           </div>
           <div class="gauge">
-            <svg viewBox="0 0 120 120"><circle class="g-bg" cx="60" cy="60" r="50"/><circle class="g-fg amber" id="gTire" cx="60" cy="60" r="50"/></svg>
-            <div class="gauge-val"><b id="gTireVal">-- PSI</b><span>tire pressure lost vs. a 20°C garage</span></div>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g-bg" cx="60" cy="60" r="50"/><circle class="g-fg amber" id="gTire" cx="60" cy="60" r="50"/></svg>
+            <div class="gauge-val"><span data-icon="tire"></span><b class="mono" id="gTireVal">-- PSI</b><span>approx. tire pressure lost vs. a 20°C garage</span></div>
           </div>
           <div class="gauge">
-            <svg viewBox="0 0 120 120"><circle class="g-bg" cx="60" cy="60" r="50"/><circle class="g-fg cyan" id="gPlug" cx="60" cy="60" r="50"/></svg>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g-bg" cx="60" cy="60" r="50"/><circle class="g-fg cyan" id="gPlug" cx="60" cy="60" r="50"/></svg>
             <div class="gauge-val"><b id="gPlugVal">--</b><span>block heater tonight?</span></div>
           </div>
         </div>
         <div class="forecast" id="forecast"></div>
-        <a href="#book" data-service="Batteries Testing" class="btn btn-amber cold-cta">Book a battery load test →</a>
+        <p class="fineprint cold-note">Rule-of-thumb estimates from the forecast (Open-Meteo), not a test of your vehicle.</p>
+        <a href="#book" data-svc="battery" class="btn btn-amber cold-cta"><span data-icon="calendar"></span>Request a battery test</a>
       </div>
     </section>
 
-    <!-- ============ MY GARAGE ============ -->
     <section class="section garage" id="garage">
       <div class="section-head">
-        <p class="eyebrow mono">03 / My Garage</p>
-        <h2>Know your car<br />better than the dealer does.</h2>
-        <p class="sub">Drop in your VIN (or year, make, model). We decode it, check open safety recalls, and build a maintenance roadmap from your odometer — saved on your phone, no account needed.</p>
+        <p class="eyebrow">My Garage</p>
+        <h2>Your car's file,<br />on your phone.</h2>
+        <p class="sub">Enter a VIN, or the year, make and model. See the vehicle details, US recall campaigns on record, and a rough maintenance roadmap from your odometer. Saved in this browser only; no account needed.</p>
       </div>
       <div class="garage-grid">
         <form class="console" id="garageForm" autocomplete="off">
-          <div class="tabs" role="tablist">
-            <button type="button" class="tab active" data-tab="vin" role="tab">VIN</button>
-            <button type="button" class="tab" data-tab="ymm" role="tab">Year / Make / Model</button>
+          <div class="tabs" role="tablist" aria-label="Look up by">
+            <button type="button" class="tab active" data-tab="vin" role="tab" aria-selected="true">VIN</button>
+            <button type="button" class="tab" data-tab="ymm" role="tab" aria-selected="false">Year / Make / Model</button>
           </div>
           <div class="tab-pane" data-pane="vin">
-            <label class="mono console-label" for="vinInput">&gt; 17-CHARACTER VIN</label>
-            <input id="vinInput" maxlength="17" placeholder="2HGFC2F59GH123456" />
-            <button type="button" class="linkish mono" id="vinDemo">Try a sample VIN</button>
+            <label class="field-label" for="vinInput">17-character VIN</label>
+            <input id="vinInput" class="mono" maxlength="17" placeholder="e.g. 2HGFC2F59GH000000" />
+            <button type="button" class="linkish" id="vinDemo">Use a public test VIN</button>
           </div>
           <div class="tab-pane" data-pane="ymm" hidden>
             <div class="row3">
-              <div><label class="mono console-label" for="ymmYear">YEAR</label><select id="ymmYear"></select></div>
-              <div><label class="mono console-label" for="ymmMake">MAKE</label><input id="ymmMake" list="makeList" placeholder="Honda" /><datalist id="makeList"></datalist></div>
-              <div><label class="mono console-label" for="ymmModel">MODEL</label><input id="ymmModel" list="modelList" placeholder="Civic" /><datalist id="modelList"></datalist></div>
+              <div><label class="field-label" for="ymmYear">Year</label><select id="ymmYear"></select></div>
+              <div><label class="field-label" for="ymmMake">Make</label><input id="ymmMake" list="makeList" placeholder="Honda" /><datalist id="makeList"></datalist></div>
+              <div><label class="field-label" for="ymmModel">Model</label><input id="ymmModel" list="modelList" placeholder="Civic" /><datalist id="modelList"></datalist></div>
             </div>
           </div>
-          <label class="mono console-label" for="kmInput">&gt; ODOMETER (KM)</label>
-          <input id="kmInput" type="number" min="0" step="500" placeholder="148000" />
-          <button class="btn btn-aurora" type="submit">Scan my vehicle</button>
+          <label class="field-label" for="kmInput">Odometer (km)</label>
+          <input id="kmInput" class="mono" type="number" min="0" step="500" placeholder="148000" />
+          <button class="btn btn-aurora" type="submit">Look up my vehicle</button>
         </form>
         <div class="garage-out" id="garageOut" aria-live="polite">
-          <div class="results-empty mono"><div class="radar"><span></span></div>NO VEHICLE ON THE LIFT</div>
+          <p class="hint">Your vehicle details and maintenance roadmap will show here.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ LIVE TRACKER ============ -->
     <section class="section tracker" id="tracker">
       <div class="section-head">
-        <p class="eyebrow mono">04 / Live Repair Tracker</p>
-        <h2>See what we see.<br /><span class="aurora-text">Approve what you want.</span></h2>
-        <p class="sub">Our reviews say it best: <em>"they will never charge you for anything without first explicitly asking you."</em> Now that promise comes with proof — photos, condition colours and one-tap approvals straight to your phone, while you sip coffee at Market Mall.</p>
+        <p class="eyebrow">Repair tracker &amp; photo approvals</p>
+        <h2>See the issue<br /><span class="accent">before you say yes.</span></h2>
+        <p class="sub">During a visit, the shop could send progress updates and inspection photos. You approve or decline each item from your phone, and everyone has a clear record of what was authorized. Below is a sample visit with a fictional car.</p>
       </div>
 
       <div class="tracker-shell">
         <div class="phone">
           <div class="phone-notch"></div>
           <div class="phone-screen">
-            <div class="ph-head mono"><span>MMA · RO #24-1187</span><span id="phClock">10:42</span></div>
-            <div class="ph-car">2016 Honda Civic · 148,220 km</div>
+            <div class="ph-head mono"><span>SAMPLE VISIT · RO DEMO-1187</span><span id="phClock">10:42</span></div>
+            <div class="ph-car">2016 Honda Civic · <span class="mono">148,220 km</span></div>
             <ol class="stages" id="stages">
               <li data-s="0">Checked in</li>
-              <li data-s="1">40-point inspection</li>
+              <li data-s="1">Inspection</li>
               <li data-s="2">Awaiting your OK</li>
               <li data-s="3">In the bay</li>
               <li data-s="4">Road test</li>
-              <li data-s="5">Ready · shuttle on the way</li>
+              <li data-s="5">Ready for pickup</li>
             </ol>
-            <div class="ph-msg" id="phMsg">Hi Sam — Jordan here. Your Civic is checked in. Grab a coffee, we'll text you as we go.</div>
+            <div class="ph-msg" id="phMsg">Service desk: your Civic is checked in. We'll text updates as the work moves along.</div>
           </div>
         </div>
 
         <div class="inspection">
           <div class="insp-head">
-            <h3>Digital inspection report</h3>
-            <p class="mono">Tap to approve or decline. Your total updates live.</p>
+            <h3><span data-icon="camera"></span>Inspection report</h3>
+            <p>Sample photos and prices. The shop sets real prices. Approve or decline each item.</p>
           </div>
           <ul class="insp-list" id="inspList"></ul>
           <div class="insp-total">
-            <div><span class="mono">APPROVED</span><b id="inspTotal">$0.00</b></div>
-            <button class="btn btn-aurora" id="inspSend">Send approval to shop</button>
+            <div><span>Approved</span><b class="mono" id="inspTotal">$0.00</b></div>
+            <button class="btn btn-aurora" id="inspSend">Send approvals (demo)</button>
           </div>
-          <button class="linkish mono" id="trackerReplay">↻ Replay the visit</button>
+          <button class="linkish" id="trackerReplay">↻ Replay the sample visit</button>
         </div>
       </div>
     </section>
 
-    <!-- ============ SERVICES ============ -->
     <section class="section services" id="services">
       <div class="section-head">
-        <p class="eyebrow mono">05 / Service Bays</p>
-        <h2>Nearly every make.<br />No job too small.</h2>
-        <p class="sub">Domestic, European, Japanese imports and fleet — certified OEM-quality parts, backed by a 12 month / 24,000 km warranty.</p>
+        <p class="eyebrow">Services</p>
+        <h2>What the shop works on.</h2>
+        <p class="sub">Services listed on the shop's current website. Tap one to start a booking request.</p>
       </div>
       <div class="bento" id="bento"></div>
     </section>
 
-    <!-- ============ REVIEWS ============ -->
-    <section class="reviews" aria-label="Customer reviews">
-      <div class="reviews-head">
-        <p class="eyebrow mono">06 / Word on Preston Ave</p>
-        <h2>"We get more cinnamon buns<br />than any shop in town."</h2>
-      </div>
-      <div class="marquee"><div class="marquee-track" id="reviewTrack"></div></div>
-    </section>
-
-    <!-- ============ BOOKING ============ -->
     <section class="section book" id="book">
       <div class="section-head">
-        <p class="eyebrow mono">07 / Book a bay</p>
-        <h2>Thirty seconds.<br />No hold music.</h2>
+        <p class="eyebrow">Booking request</p>
+        <h2>Send the details.<br />The shop confirms.</h2>
+        <p class="sub">A walkthrough of how a booking request could work. This demo doesn't send anything or reserve a time.</p>
       </div>
       <div class="book-shell">
-        <ol class="book-steps mono" id="bookSteps">
+        <ol class="book-steps" id="bookSteps" aria-label="Booking progress">
           <li class="active">Service</li><li>Vehicle</li><li>Time</li><li>You</li>
         </ol>
         <form id="bookForm" class="console book-form" novalidate>
@@ -264,89 +237,89 @@
             <div class="svc-pick" id="svcPick"></div>
           </fieldset>
           <fieldset class="bstep" data-step="1" hidden>
-            <legend>What are we working on?</legend>
-            <label class="mono console-label" for="bVehicle">VEHICLE</label>
-            <input id="bVehicle" placeholder="2016 Honda Civic" required />
-            <label class="mono console-label" for="bNotes">ANYTHING WE SHOULD KNOW?</label>
-            <textarea id="bNotes" rows="3" placeholder="Squeal when braking, started last week"></textarea>
-            <label class="check"><input type="checkbox" id="bShuttle" /> I'd like the free shuttle</label>
+            <legend>Which vehicle?</legend>
+            <label class="field-label" for="bVehicle">Vehicle</label>
+            <input id="bVehicle" placeholder="e.g. 2016 Honda Civic" required />
+            <label class="field-label" for="bNotes">Anything the shop should know?</label>
+            <textarea id="bNotes" rows="3" placeholder="e.g. squeal when braking, started last week"></textarea>
           </fieldset>
           <fieldset class="bstep" data-step="2" hidden>
-            <legend>Pick a time</legend>
+            <legend><span data-icon="calendar"></span>Pick a preferred time</legend>
+            <p class="fineprint">Sample availability for this demo. The shop confirms the real time.</p>
             <div class="days" id="bDays"></div>
             <div class="slots" id="bSlots"></div>
           </fieldset>
           <fieldset class="bstep" data-step="3" hidden>
-            <legend>Where do we text updates?</legend>
-            <label class="mono console-label" for="bName">NAME</label>
-            <input id="bName" required placeholder="Sam Prairie" />
-            <label class="mono console-label" for="bPhone">MOBILE</label>
-            <input id="bPhone" type="tel" required placeholder="306 555 0123" />
+            <legend>How should the shop reach you?</legend>
+            <label class="field-label" for="bName">Name</label>
+            <input id="bName" required placeholder="Your name" autocomplete="off" />
+            <label class="field-label" for="bPhone">Mobile</label>
+            <input id="bPhone" type="tel" required placeholder="306 555 0123" autocomplete="off" />
           </fieldset>
+          <p class="field-error" id="bError" role="alert" hidden></p>
           <div class="book-nav">
             <button type="button" class="btn btn-ghost" id="bBack" disabled>← Back</button>
             <button type="button" class="btn btn-aurora" id="bNext">Next →</button>
           </div>
         </form>
-        <div class="ticket" id="ticket" hidden>
+        <div class="ticket" id="ticket" hidden tabindex="-1">
           <div class="ticket-top">
-            <p class="mono">BAY RESERVATION</p>
-            <h3 id="tCode">MMA-0000</h3>
+            <p>Booking request · not confirmed (demo)</p>
+            <h3 class="mono" id="tCode">DEMO-0000</h3>
           </div>
           <dl id="tDetails"></dl>
           <div class="ticket-actions">
-            <a class="btn btn-amber" id="tSms">Text to confirm</a>
-            <a class="btn btn-ghost" id="tIcs" download="market-mall-auto.ics">Add to calendar</a>
+            <button type="button" class="btn btn-amber" id="tCopy">Copy request text</button>
+            <button type="button" class="btn btn-ghost" id="tRestart">Start over</button>
           </div>
-          <p class="fineprint">The shop confirms your slot by text. Need it sooner? Call 306.374.9022.</p>
+          <p class="fineprint">Demo only. Nothing was sent and no appointment was made. To book for real, call the shop at <a href="tel:+13063749022">306.374.9022</a>.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ LOYALTY ============ -->
     <section class="section loyalty" id="loyalty">
       <div class="punch">
         <div class="punch-face">
-          <p class="mono">MMA OIL CLUB · DIGITAL PUNCH CARD</p>
-          <h3>Fill the card.<br />The next one's on us.</h3>
+          <p class="punch-label">Oil change punch card · demo</p>
+          <h3>Visits add up<br />on your phone.</h3>
           <div class="holes" id="holes"></div>
-          <button class="linkish mono" id="punchDemo">Tap to simulate a visit</button>
+          <button class="linkish" id="punchDemo">Tap to simulate a visit</button>
+          <p class="fineprint">Any reward would be set by the shop. No offer is made here.</p>
         </div>
       </div>
       <div class="loyalty-copy">
-        <p class="eyebrow mono">08 / Loyalty, minus the paper</p>
-        <h2>The punch card that<br />can't get lost in the glovebox.</h2>
-        <p class="sub">Lives in your phone's wallet. Reminds you when an oil change is due based on your real driving — not a sticker on the windshield.</p>
+        <p class="eyebrow">Loyalty &amp; reminders</p>
+        <h2>Come back<br />when service is due.</h2>
+        <p class="sub">A digital punch card and reminders based on real driving, not a sticker on the windshield. Shown as a demo; the shop would decide whether to offer a program and what it includes.</p>
       </div>
     </section>
   </main>
 
-  <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <div class="foot-big">Market Mall<br /><span class="outline">Auto Service</span></div>
+    <div class="foot-big">Market Mall<br /><span class="accent">Auto Service</span></div>
     <div class="foot-cols">
       <div>
-        <p class="mono label">FIND US</p>
-        <p>2355 Preston Ave S<br />Saskatoon, SK S7J 2G1<br />Market Mall lot, beside Petro-Canada</p>
-        <a class="linkish mono" href="https://maps.google.com/?q=Market+Mall+Auto+Service+2355+Preston+Ave+Saskatoon" target="_blank" rel="noopener">Get directions ↗</a>
+        <p class="label">Find the shop</p>
+        <p>2355 Preston Ave S<br />Saskatoon, SK S7J 2G1</p>
+        <a class="linkish" href="https://maps.google.com/?q=Market+Mall+Auto+Service+2355+Preston+Ave+Saskatoon" target="_blank" rel="noopener">Get directions ↗</a>
       </div>
       <div>
-        <p class="mono label">HOURS</p>
-        <p>Mon–Fri 7:30a – 6:00p<br />Saturday 9:00a – 6:00p<br />Sunday 9:00a – 5:00p<br />Stat holidays closed</p>
+        <p class="label">Service desk</p>
+        <p><a href="tel:+13063749022" class="big-tel mono">306.374.9022</a></p>
+        <p class="fineprint">Call the shop for current hours.</p>
       </div>
       <div>
-        <p class="mono label">TALK TO A HUMAN</p>
-        <p><a href="tel:+13063749022" class="big-tel">306.374.9022</a></p>
-        <p class="fineprint">Dennis, Jordan &amp; the crew.</p>
+        <p class="label">Current website</p>
+        <p><a class="linkish" href="https://mmas.pro/" target="_blank" rel="noopener">mmas.pro ↗</a></p>
       </div>
     </div>
-    <div class="foot-base mono">
-      <span>© <span id="yr"></span> Market Mall Auto Service</span>
-      <span>Concept build by <a href="/pitch.html">Process Factory</a> · 3D model "Ferrari 458 Italia" by vicent091036, CC-BY 4.0</span>
+    <div class="foot-base">
+      <span>Concept demo for Market Mall Auto Service · prepared by Process Factory Automations Limited · <a href="/pitch.html">The Current Gap</a></span>
+      <span class="credit">3D model "Ferrari 458 Italia" by vicent091036, CC-BY 4.0</span>
     </div>
   </footer>
 
-  <a href="#book" class="fab" aria-label="Book a service">Book</a>
+  <a href="#book" class="fab" aria-label="Request a booking"><span data-icon="calendar"></span></a>
 
   <script type="module" src="/src/main.js"></script>
 </body>
