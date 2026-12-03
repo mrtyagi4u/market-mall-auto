@@ -51,9 +51,21 @@ const scrollToEl = (target, offset = -76) => {
   else if (target === 0) window.scrollTo(0, 0);
   else window.scrollTo(0, window.scrollY + target.getBoundingClientRect().top + offset);
 };
+const menuBtn = $('#menuBtn');
+const primaryNav = $('#primaryNav');
+function setMenu(open) {
+  primaryNav.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.textContent = open ? 'Close' : 'Menu';
+}
+menuBtn.addEventListener('click', () => setMenu(!primaryNav.classList.contains('open')));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && primaryNav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+});
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]');
   if (!a) return;
+  if (a.closest('#primaryNav')) setMenu(false);
   const href = a.getAttribute('href');
   const target = href === '#top' ? 0 : $(href);
   if (target === null) return;

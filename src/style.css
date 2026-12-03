@@ -62,7 +62,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn-ghost { border-color: var(--line-strong); }
 .btn-ghost:hover { border-color: var(--frost); }
 .btn-sm { min-height: 40px; padding: .5em 1em; font-size: .92rem; }
-.linkish { background: none; border: 0; color: var(--aurora); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; font-size: .9rem; font-weight: 600; padding: .25rem 0; }
+.linkish { background: none; border: 0; color: var(--aurora); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; font-size: .9rem; font-weight: 600; padding: .25rem 0; min-height: 44px; display: inline-flex; align-items: center; }
 
 /* ---------- HUD ---------- */
 .hud {
@@ -84,6 +84,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hud-nav a:hover { color: var(--frost); border-color: var(--amber); }
 .hud-status { display: flex; align-items: center; gap: .6rem; }
 .hud-status .btn { white-space: nowrap; min-height: 40px; padding: .5em 1em; }
+.menu-btn { display: none; }
 .pill { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .75rem; border-radius: 6px; border: 1px solid var(--line); font-size: .82rem; font-weight: 600; white-space: nowrap; color: var(--soft); }
 
 /* ---------- HERO ---------- */
@@ -423,6 +424,16 @@ h2:focus, h3:focus { outline: none; }
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
   .hud-nav { display: none; }
+  .menu-btn { display: inline-flex; }
+  .hud-nav.open {
+    display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0;
+    padding: .3rem var(--pad) .8rem; background: rgba(11, 14, 16, .98); border-bottom: 1px solid var(--line);
+  }
+  .hud-nav.open a { padding: .85rem 0; font-size: 1rem; border-bottom: 1px solid var(--line); }
+  .hero { grid-template-rows: 54svh auto; min-height: auto; }
+  .hero-canvas { position: relative; inset: auto; grid-row: 1; }
+  .hero-copy { grid-row: 2; padding-top: 1rem; }
+  .zone-panel { position: fixed; bottom: 1rem; z-index: 60; }
   .cold-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
@@ -431,12 +442,9 @@ h2:focus, h3:focus { outline: none; }
   .brand-text { font-size: 1.1rem; }
   .hud { gap: .6rem; }
   .hide-sm { display: none; }
-  .hero { grid-template-rows: 54svh auto; min-height: auto; }
-  .hero-canvas { position: relative; inset: auto; grid-row: 1; }
-  .hero-copy { grid-row: 2; padding-top: 1rem; }
   .hotspot span { display: none; }
   .hotspot.active span { display: block; }
-  .zone-panel { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; width: auto; z-index: 60; }
+  .zone-panel { left: 1rem; right: 1rem; width: auto; }
   .garage-grid, .tracker-shell, .book-shell, .loyalty { grid-template-columns: minmax(0, 1fr); }
   .phone { position: relative; top: 0; margin: 0 auto; max-width: 300px; }
   .gauges { gap: .5rem; }

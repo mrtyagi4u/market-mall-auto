@@ -23,7 +23,7 @@
       <span class="brand-mark" aria-hidden="true">MM</span>
       <span class="brand-text">Market Mall Auto Service<small>Saskatoon · concept demo</small></span>
     </a>
-    <nav class="hud-nav" aria-label="Primary">
+    <nav class="hud-nav" id="primaryNav" aria-label="Primary">
       <a href="#decoder">Symptom check</a>
       <a href="#cold">Cold Index</a>
       <a href="#garage">My Garage</a>
@@ -33,6 +33,7 @@
     <div class="hud-status">
       <span class="pill hide-sm" id="tempPill">Saskatoon <span class="mono" id="tempVal">—°C</span></span>
       <a class="btn btn-amber" href="#book"><span data-icon="calendar"></span>Request booking</a>
+      <button type="button" class="btn btn-ghost menu-btn" id="menuBtn" aria-expanded="false" aria-controls="primaryNav">Menu</button>
     </div>
   </header>
 

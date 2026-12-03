@@ -187,8 +187,9 @@ export function initCar({ canvas, stage, hotspotLayer, onZone, onProgress, onRea
     const { clientWidth: w, clientHeight: h } = stage;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const narrow = w < 860;
-    camera.fov = narrow ? 36 : 30;
+    // Matches the stacked hero breakpoint in style.css
+    const narrow = w <= 1100;
+    camera.fov = w < 860 ? 36 : 30;
     // Shift the rendered car right on wide screens so the headline breathes
     if (narrow) camera.clearViewOffset();
     else camera.setViewOffset(w, h, -w * 0.2, -h * 0.04, w, h);
