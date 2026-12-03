@@ -50,7 +50,7 @@
         <p class="lede reveal">Tap an area of the car, or describe the noise, shake or smell. See what it might be, how soon to deal with it, and send the shop a booking request with the details.</p>
         <div class="hero-cta reveal">
           <a href="#decoder" class="btn btn-aurora"><span data-icon="wrench"></span>Check a symptom</a>
-          <a href="tel:+13063749022" class="btn btn-ghost">Call 306.374.9022</a>
+          <a href="tel:+13063749022" class="btn btn-ghost">Call 306-374-9022</a>
         </div>
       </div>
 
@@ -234,6 +234,7 @@
         <form id="bookForm" class="console book-form" novalidate>
           <fieldset class="bstep" data-step="0">
             <legend>What do you need?</legend>
+            <p class="fineprint">Job times are illustrative. The shop confirms timing when it books you in.</p>
             <div class="svc-pick" id="svcPick"></div>
           </fieldset>
           <fieldset class="bstep" data-step="1" hidden>
@@ -245,7 +246,7 @@
           </fieldset>
           <fieldset class="bstep" data-step="2" hidden>
             <legend><span data-icon="calendar"></span>Pick a preferred time</legend>
-            <p class="fineprint">Sample availability for this demo. The shop confirms the real time.</p>
+            <p class="fineprint">Sample times within the shop's regular hours, for this demo only. Nothing is reserved; the shop confirms the real time.</p>
             <div class="days" id="bDays"></div>
             <div class="slots" id="bSlots"></div>
           </fieldset>
@@ -272,7 +273,7 @@
             <button type="button" class="btn btn-amber" id="tCopy">Copy request text</button>
             <button type="button" class="btn btn-ghost" id="tRestart">Start over</button>
           </div>
-          <p class="fineprint">Demo only. Nothing was sent and no appointment was made. To book for real, call the shop at <a href="tel:+13063749022">306.374.9022</a>.</p>
+          <p class="fineprint">Demo only. Nothing was sent and no appointment was made. To book for real, call the shop at <a href="tel:+13063749022">306-374-9022</a>.</p>
         </div>
       </div>
     </section>
@@ -305,8 +306,9 @@
       </div>
       <div>
         <p class="label">Service desk</p>
-        <p><a href="tel:+13063749022" class="big-tel mono">306.374.9022</a></p>
-        <p class="fineprint">Call the shop for current hours.</p>
+        <p><a href="tel:+13063749022" class="big-tel mono">306-374-9022</a></p>
+        <dl class="hours" id="footHours" aria-label="Regular hours"></dl>
+        <p class="fineprint">Holidays or special hours: call the shop to confirm.</p>
       </div>
       <div>
         <p class="label">Current website</p>

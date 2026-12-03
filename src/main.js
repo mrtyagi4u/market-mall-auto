@@ -3,14 +3,13 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import {
-  SAMPLE_HOURS, STAT_HOLIDAYS, SERVICES, CONDITIONS, CHIP_SYMPTOMS, ZONES, INSPECTION, TRACKER_MSGS, PHONE, PHONE_PRETTY, TC_RECALLS, icon,
+  SHOP_HOURS, HOURS_ROWS, STAT_HOLIDAYS, SERVICES, CONDITIONS, CHIP_SYMPTOMS, ZONES, INSPECTION, TRACKER_MSGS, PHONE, PHONE_PRETTY, TC_RECALLS, icon,
 } from './data.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const money = (n) => `$${n.toLocaleString('en-CA', { minimumFractionDigits: 0 })}`;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = {
   get: (k, d) => { try { return JSON.parse(localStorage.getItem(`mma:${k}`)) ?? d; } catch { return d; } },
@@ -198,7 +197,7 @@ function runTriage({ scroll = true } = {}) {
   $('[data-edit]', $('#triageActions'))?.addEventListener('click', () => $('#triageEdit').click());
 
   $('#triageCauses').innerHTML = res.length ? `<h4>Possible causes</h4><ul class="causes">${res.map((c) => `
-    <li><span class="urg-dot ${c.urg}" aria-hidden="true"></span><div><b>${esc(c.title)}</b><p>${esc(c.body)}</p>${tier !== 'stop' && c.urg !== 'stop' && c.price ? `<p class="range">Illustrative range <span class="mono">${money(c.price[0])}–${money(c.price[1])}</span> ${esc(c.unit)}. The shop sets real prices after an inspection.</p>` : ''}</div></li>`).join('')}</ul>` : '';
+    <li><span class="urg-dot ${c.urg}" aria-hidden="true"></span><div><b>${esc(c.title)}</b><p>${esc(c.body)}</p></div></li>`).join('')}</ul>` : '';
   $('#triageEcho').textContent = `Based on: \u201C${text}\u201D. General guidance, not a diagnosis. The shop inspects the vehicle before recommending any work.`;
 
   showTriageState('result');
@@ -322,7 +321,6 @@ $('#garageForm').addEventListener('submit', async (e) => {
   }
 });
 
-const tcLink = `<a href="${TC_RECALLS}" target="_blank" rel="noopener">Transport Canada\u2019s recall lookup ↗</a>`;
 async function renderGarage(v) {
   const out = $('#garageOut');
   const title = `${v.year} ${v.make} ${v.model}`;
@@ -335,23 +333,28 @@ async function renderGarage(v) {
     </div>
     <div class="recall" id="recallBox"><p>Checking recall campaigns…</p></div>
     ${v.km ? renderTimeline(v.km) : ''}`;
-  const caNote = `<p class="fineprint">This uses US (NHTSA) data, which may not match Canadian vehicles. For Canada, check ${tcLink} or ask a dealer for the brand. Recall repairs are normally handled by a dealer.</p>`;
+  const caNote = `<p class="fineprint">This lookup uses US (NHTSA) data only. It is not a Canadian recall check and can't confirm a Canadian vehicle is clear. Recall repairs are normally handled by a dealer for the brand.</p>
+    <a class="btn btn-ghost" href="${TC_RECALLS}" target="_blank" rel="noopener">Check Canadian recalls with Transport Canada ↗</a>`;
   try {
     const r = await fetch(`https://api.nhtsa.gov/recalls/recallsByVehicle?make=${encodeURIComponent(v.make)}&model=${encodeURIComponent(v.model)}&modelYear=${encodeURIComponent(v.year)}`);
+    if (!r.ok) throw new Error('feed');
     const j = await r.json();
-    const list = j.results || [];
+    if (!Array.isArray(j.results)) throw new Error('feed');
+    const list = j.results;
     const box = $('#recallBox');
     if (!list.length) {
       box.className = 'recall none';
-      box.innerHTML = `<h4>No US recall campaigns found for this model</h4>${caNote}`;
+      box.innerHTML = `<h4>US data: no campaigns listed for this model</h4><p class="fineprint">That is not a Canadian all-clear.</p>${caNote}`;
     } else {
       box.className = 'recall has';
       box.innerHTML = `<h4>${list.length} US recall campaign${list.length > 1 ? 's' : ''} on record for this model</h4>
         <p class="fineprint">Some may not apply to your vehicle, or may already be done.</p>${caNote}
-        <details><summary>View campaigns</summary><ul>${list.slice(0, 8).map((x) => `<li><b>${esc(x.Component)}</b>: ${esc((x.Summary || '').slice(0, 220))}${(x.Summary || '').length > 220 ? '…' : ''}</li>`).join('')}</ul></details>`;
+        <details><summary>View US campaigns</summary><ul>${list.slice(0, 8).map((x) => `<li><b>${esc(x.Component)}</b>: ${esc((x.Summary || '').slice(0, 220))}${(x.Summary || '').length > 220 ? '…' : ''}</li>`).join('')}</ul></details>`;
     }
   } catch {
-    $('#recallBox').innerHTML = `<p class="fineprint">The recall service is unavailable right now. Check ${tcLink}.</p>`;
+    const box = $('#recallBox');
+    box.className = 'recall none';
+    box.innerHTML = `<h4>Recall check unavailable</h4><p class="fineprint">Recall data didn't load, so nothing has been checked.</p>${caNote}`;
   }
   const bar = $('#bVehicle'); if (bar && !bar.value) bar.value = `${v.year} ${v.make} ${v.model}`;
 }
@@ -461,13 +464,14 @@ function openBooking(id, notes) {
   if (notes) $('#bNotes').value = notes;
 }
 $('#svcPick').addEventListener('click', (e) => { const b = e.target.closest('.svc-opt'); if (b) selectService(b.dataset.id); });
+$('#footHours').innerHTML = HOURS_ROWS.map(([d, h]) => `<div><dt>${d}</dt><dd>${h}</dd></div>`).join('');
 
 const today = skNow();
 const days = [];
 for (let i = 0; days.length < 10 && i < 20; i++) {
   const iso = addDaysISO(today.iso, i);
   if (STAT_HOLIDAYS.has(iso)) continue;
-  if (i === 0 && today.mins > SAMPLE_HOURS[today.dow][1] - 90) continue;
+  if (i === 0 && today.mins > SHOP_HOURS[today.dow][1] - 90) continue;
   days.push(iso);
 }
 const hash = (s) => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -478,7 +482,7 @@ $('#bDays').innerHTML = days.map((iso) => {
 function renderSlots(iso) {
   booking.day = iso; booking.slot = null;
   $$('.day').forEach((b) => { b.classList.toggle('on', b.dataset.iso === iso); b.setAttribute('aria-pressed', String(b.dataset.iso === iso)); });
-  const [o, c] = SAMPLE_HOURS[dowOf(iso)];
+  const [o, c] = SHOP_HOURS[dowOf(iso)];
   const slots = [];
   for (let m = o; m <= c - 60; m += 30) slots.push(m);
   $('#bSlots').innerHTML = slots.map((m) => {

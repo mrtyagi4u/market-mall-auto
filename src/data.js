@@ -1,10 +1,11 @@
 export const PHONE = '+13063749022';
-export const PHONE_PRETTY = '306.374.9022';
+export const PHONE_PRETTY = '306-374-9022';
 export const TC_RECALLS = 'https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats';
 
-// Sample availability for the booking walkthrough only. These are NOT the shop's hours.
-// 0 = Sunday. Minutes after midnight, Saskatoon time.
-export const SAMPLE_HOURS = Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((d) => [d, [9 * 60, 16 * 60]]));
+// Regular hours from the shop's Google Business listing (checked Dec 2026). Holidays and special hours: call to confirm.
+// 0 = Sunday. Minutes after midnight, Saskatoon time. The booking demo offers sample times inside these hours.
+export const SHOP_HOURS = { 0: [540, 1020], 1: [450, 1080], 2: [450, 1080], 3: [450, 1080], 4: [450, 1080], 5: [450, 1080], 6: [540, 1080] };
+export const HOURS_ROWS = [['Mon–Fri', '7:30 a.m.–6 p.m.'], ['Saturday', '9 a.m.–6 p.m.'], ['Sunday', '9 a.m.–5 p.m.']];
 
 // Saskatchewan statutory holidays (no sample times offered).
 export const STAT_HOLIDAYS = new Set([
@@ -40,47 +41,47 @@ export const SERVICES = [
   { id: 'fluids', name: 'Preventative Maintenance', icon: '', blurb: 'Transmission, differential, coolant and brake fluid services.', mins: 90 },
 ];
 
-// Symptom knowledge base for the triage demo. Price ranges are illustrative placeholders for the shop to set.
+// Symptom knowledge base for the triage demo. General guidance only; no prices.
 // urg: 'stop' = potentially unsafe, put safety first; 'soon' = get it checked soon; 'ok' = routine.
 export const CONDITIONS = [
   { id: 'brakefail', title: 'Brake system problem', svc: 'brakes', urg: 'stop',
     kw: ['no brakes', 'brake failure', 'pedal to the floor', 'pedal sinks', 'soft pedal', 'spongy', 'brakes failed', 'won t stop'],
     body: 'A soft, sinking or unresponsive brake pedal can mean a fluid leak or hydraulic fault.',
     next: 'Stop somewhere safe as soon as you can and don\u2019t keep driving. Call roadside assistance or a tow, then call the shop for advice.' },
-  { id: 'rotors', title: 'Brake pads worn through', svc: 'brakes', urg: 'stop', price: [350, 700], unit: 'per axle',
+  { id: 'rotors', title: 'Brake pads worn through', svc: 'brakes', urg: 'stop',
     kw: ['grind', 'grinding', 'metal', 'scrape', 'scraping', 'brake'],
     body: 'Grinding when you brake often means the pad material is gone and metal is contacting the rotor.',
     next: 'Braking may be weaker than normal. If the pedal feels soft, the car pulls, or stopping takes longer, stop somewhere safe and arrange a tow instead of driving in. Call the shop for advice.' },
-  { id: 'pads', title: 'Brake pads getting thin', svc: 'brakes', urg: 'soon', price: [180, 350], unit: 'per axle',
+  { id: 'pads', title: 'Brake pads getting thin', svc: 'brakes', urg: 'soon',
     kw: ['squeal', 'squeak', 'brake', 'braking', 'stopping', 'high pitch', 'screech'],
     body: 'Many pads have a wear indicator that squeals when they get thin. Caught early, it\u2019s often pads only.' },
-  { id: 'warped', title: 'Uneven brake rotors', svc: 'brakes', urg: 'soon', price: [300, 600], unit: 'per axle',
+  { id: 'warped', title: 'Uneven brake rotors', svc: 'brakes', urg: 'soon',
     kw: ['pulsat', 'shudder', 'pedal', 'vibrat', 'braking', 'judder', 'pedal pulses'],
     body: 'A pulsing pedal or steering shake under braking can point to rotor thickness variation.' },
-  { id: 'balance', title: 'Tire balance or bent rim', svc: 'tires', urg: 'soon', price: [60, 140], unit: 'balance, 4 wheels',
+  { id: 'balance', title: 'Tire balance or bent rim', svc: 'tires', urg: 'soon',
     kw: ['shake', 'shakes', 'wobble', 'highway', 'speed', 'steering wheel', '100', '110', 'circle drive', 'vibrat', 'pothole'],
     body: 'A shake that shows up at highway speed is often a lost wheel weight or a rim bent by a pothole.' },
-  { id: 'align', title: 'Wheel alignment out of spec', svc: 'align', urg: 'soon', price: [130, 180], unit: 'four-wheel',
+  { id: 'align', title: 'Wheel alignment out of spec', svc: 'align', urg: 'soon',
     kw: ['pull', 'pulls', 'drift', 'crooked', 'off center', 'off-centre', 'uneven', 'wear', 'curb', 'pothole', 'one side'],
     body: 'Pulling or an off-centre steering wheel usually means alignment, and it wears tires faster.' },
-  { id: 'battery', title: 'Weak battery', svc: 'battery', urg: 'soon', price: [180, 320], unit: 'installed',
+  { id: 'battery', title: 'Weak battery', svc: 'battery', urg: 'soon',
     kw: ['start', 'won t start', 'wont start', 'no start', 'not starting', 'crank', 'slow', 'click', 'clicking', 'dead', 'boost', 'jump', 'cold', 'cold night', 'overnight', 'morning', 'battery'],
     body: 'Cold weather cuts battery power sharply. A battery that is slow at \u221210\u00b0C may not start the car at \u221230\u00b0C.',
     next: 'Avoid cranking over and over. A boost or roadside assistance may get you going. After that, have the battery and charging system tested. On cold nights, plugging in the block heater helps.' },
-  { id: 'alternator', title: 'Charging system or alternator', svc: 'electrical', urg: 'soon', price: [450, 900], unit: 'typical',
+  { id: 'alternator', title: 'Charging system or alternator', svc: 'electrical', urg: 'soon',
     kw: ['battery light', 'dim', 'flicker', 'electrical', 'dies', 'stall', 'charging', 'whine', 'radio', 'dim lights'],
     body: 'Dimming lights or a battery warning while driving can mean the alternator isn\u2019t keeping up. A new battery alone won\u2019t fix that.' },
-  { id: 'cel', title: 'Check-engine fault code', svc: 'diag', urg: 'soon', price: [95, 150], unit: 'diagnostic scan',
+  { id: 'cel', title: 'Check-engine fault code', svc: 'diag', urg: 'soon',
     kw: ['check engine', 'engine light', 'cel', 'light on', 'code', 'warning light', 'dash light', 'dashboard'],
     body: 'The light is a symptom, not a diagnosis. The code points to where testing should start.' },
-  { id: 'misfire', title: 'Engine misfire', svc: 'diag', urg: 'stop', price: [150, 600], unit: 'typical',
+  { id: 'misfire', title: 'Engine misfire', svc: 'diag', urg: 'stop',
     kw: ['rough', 'idle', 'stutter', 'hesitat', 'flashing', 'misfire', 'sputter', 'jerk', 'loss of power'],
     body: 'A rough idle, or a flashing check-engine light, can mean a misfire that may damage the catalytic converter.',
     next: 'If the check-engine light is flashing, ease off and avoid hard acceleration. Get professional advice before driving far. A tow may be safer than driving in.' },
-  { id: 'struts', title: 'Worn struts or shocks', svc: 'suspension', urg: 'soon', price: [500, 1100], unit: 'per pair',
+  { id: 'struts', title: 'Worn struts or shocks', svc: 'suspension', urg: 'soon',
     kw: ['clunk', 'bump', 'bouncy', 'bounce', 'nose dive', 'dive', 'knock', 'rattle', 'float', 'sway'],
     body: 'Clunks over bumps and a floaty ride can mean worn struts or links, which also affect braking and tire wear.' },
-  { id: 'coolant', title: 'Coolant leak or overheating', svc: 'fluids', urg: 'stop', price: [150, 900], unit: 'depends on source',
+  { id: 'coolant', title: 'Coolant leak or overheating', svc: 'fluids', urg: 'stop',
     kw: ['sweet', 'overheat', 'temperature', 'temp gauge', 'steam', 'coolant', 'antifreeze', 'sweet smell'],
     body: 'A sweet smell, steam or a rising temperature gauge usually means coolant is escaping. Overheating can damage the engine.',
     next: 'If the temperature gauge is high, a warning light is on, or you see steam, pull over safely and switch off the engine. Don\u2019t open the radiator cap while it\u2019s hot. Ask about a tow before driving further.' },
@@ -88,29 +89,29 @@ export const CONDITIONS = [
     kw: ['gas smell', 'fuel smell', 'smell gas', 'smell fuel', 'fuel leak', 'gas leak'],
     body: 'A strong fuel smell can mean a leak, which is a fire risk.',
     next: 'Stop somewhere safe, switch off the engine, move away from the vehicle and don\u2019t smoke nearby. If you see fuel pooling or smell it strongly, call 911. Arrange a tow rather than driving.' },
-  { id: 'oilleak', title: 'Oil leak', svc: 'mechanical', urg: 'soon', price: [150, 800], unit: 'depends on gasket',
+  { id: 'oilleak', title: 'Oil leak', svc: 'mechanical', urg: 'soon',
     kw: ['burning', 'oil smell', 'drip', 'puddle', 'brown', 'leak', 'spots', 'oil leak'],
     body: 'A burning smell after driving is often oil dripping onto a hot exhaust, usually from a gasket.' },
-  { id: 'trans', title: 'Transmission slipping', svc: 'fluids', urg: 'soon', price: [180, 300], unit: 'fluid service (diagnose first)',
+  { id: 'trans', title: 'Transmission slipping', svc: 'fluids', urg: 'soon',
     kw: ['slip', 'slipping', 'shift', 'shifting', 'gear', 'delayed', 'rpm', 'revs', 'transmission'],
     body: 'Flaring revs or harsh shifts can start with old fluid, and should be diagnosed before anything is replaced.' },
-  { id: 'cv', title: 'CV axle joint', svc: 'mechanical', urg: 'soon', price: [300, 650], unit: 'per side',
+  { id: 'cv', title: 'CV axle joint', svc: 'mechanical', urg: 'soon',
     kw: ['click', 'clicking', 'turning', 'turn', 'corner', 'parking lot', 'popping'],
     body: 'Clicking during tight turns is a common sign of a worn outer CV joint, often from a torn boot.' },
-  { id: 'bearing', title: 'Wheel bearing', svc: 'mechanical', urg: 'soon', price: [350, 600], unit: 'per wheel',
+  { id: 'bearing', title: 'Wheel bearing', svc: 'mechanical', urg: 'soon',
     kw: ['hum', 'humming', 'growl', 'roar', 'drone', 'louder', 'faster'],
     body: 'A hum that grows with speed, and changes when you steer, is often a wheel bearing.' },
-  { id: 'heat', title: 'No heat or weak defrost', svc: 'fluids', urg: 'soon', price: [120, 700], unit: 'typical',
+  { id: 'heat', title: 'No heat or weak defrost', svc: 'fluids', urg: 'soon',
     kw: ['no heat', 'heater', 'cold air', 'defrost', 'fog', 'frost', 'windshield', 'blower'],
     body: 'In a Saskatoon winter, defrost is a safety system. Low coolant, a thermostat or a blend door are common causes.',
     next: 'Don\u2019t drive if you can\u2019t clear the windshield. Otherwise, get it checked soon.' },
-  { id: 'tiresworn', title: 'Tires worn or wrong season', svc: 'tires', urg: 'soon', price: [600, 1400], unit: 'set of 4',
+  { id: 'tiresworn', title: 'Tires worn or wrong season', svc: 'tires', urg: 'soon',
     kw: ['winter', 'snow', 'slippery', 'slide', 'bald', 'tread', 'traction', 'ice', 'icy', 'flat', 'nail', 'puncture'],
     body: 'All-season tires harden in the cold. A nail is often a simple repair if it\u2019s in the tread.' },
-  { id: 'steering', title: 'Power steering', svc: 'mechanical', urg: 'soon', price: [150, 900], unit: 'typical',
+  { id: 'steering', title: 'Power steering', svc: 'mechanical', urg: 'soon',
     kw: ['whine', 'heavy steering', 'hard to steer', 'stiff', 'groan', 'steering'],
     body: 'A whine when turning or heavy steering in the cold can point to fluid, a pump or the rack.' },
-  { id: 'maint', title: 'Routine maintenance due', svc: 'seasonal', urg: 'ok', price: [70, 140], unit: 'seasonal package',
+  { id: 'maint', title: 'Routine maintenance due', svc: 'seasonal', urg: 'ok',
     kw: ['oil change', 'maintenance', 'due', 'sticker', 'service', 'tune', 'checkup', 'check up', 'inspection', 'road trip', 'lake'],
     body: 'Oil, a tire rotation and a safety check can usually be done in one visit.' },
 ];

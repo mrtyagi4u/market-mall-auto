@@ -205,8 +205,6 @@ h2:focus, h3:focus { outline: none; }
 .causes li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem; padding: .8rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--ink-2); }
 .causes b { display: block; }
 .causes p { color: var(--soft); font-size: .92rem; }
-.causes .range { color: var(--mute); font-size: .85rem; margin-top: .3rem; }
-.causes .range .mono { color: var(--frost); }
 #triageEdit { align-self: flex-start; }
 .urg { display: inline-block; align-self: flex-start; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: .3rem .6rem; border-radius: 4px; }
 .urg.stop { background: var(--red); color: var(--ink); }
@@ -268,6 +266,7 @@ h2:focus, h3:focus { outline: none; }
 .recall.none { background: var(--panel); border: 1px solid var(--line-strong); }
 .recall h4 { font-family: var(--display); text-transform: uppercase; font-size: 1.35rem; line-height: 1.1; }
 .recall a { color: var(--aurora); }
+.recall a.btn { color: var(--frost); justify-self: start; }
 .recall details { font-size: .9rem; color: var(--soft); }
 .recall summary { cursor: pointer; font-weight: 700; color: var(--frost); }
 .recall li { margin: .6rem 0 0 1rem; }
@@ -409,6 +408,9 @@ h2:focus, h3:focus { outline: none; }
 .foot-big { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2.6rem, 9vw, 7.5rem); line-height: .9; }
 .foot-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 3rem 0; }
 .foot-cols p { color: var(--soft); margin-bottom: .5rem; }
+.hours { display: grid; gap: .2rem; margin: .4rem 0 .6rem; color: var(--soft); font-size: .95rem; }
+.hours div { display: flex; justify-content: space-between; gap: 1rem; max-width: 18rem; }
+.hours dt { font-weight: 600; color: var(--frost); }
 .big-tel { font-size: 1.8rem; font-weight: 500; text-decoration: none; color: var(--amber); }
 .foot-base { display: flex; flex-direction: column; gap: .5rem; font-size: .82rem; color: var(--mute); border-top: 1px solid var(--line); padding-top: 1.4rem; }
 .foot-base a { color: var(--aurora); }
