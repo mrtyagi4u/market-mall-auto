@@ -104,7 +104,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: relative; z-index: 2; align-self: end; pointer-events: none;
   padding: 0 var(--pad) clamp(2rem, 7vh, 5rem); max-width: 780px;
 }
-.hero-copy > * { pointer-events: auto; }
+/* Only the buttons take clicks, so the headline's empty box never blocks a hotspot */
+.hero-copy .hero-cta { pointer-events: auto; }
 .eyebrow { font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); margin-bottom: .8rem; }
 h1, h2, h3 { font-family: var(--display); text-transform: uppercase; line-height: .95; letter-spacing: .005em; }
 h1 { font-size: clamp(2.6rem, 7.4vw, 6.6rem); font-weight: 800; }

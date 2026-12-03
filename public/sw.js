@@ -1,4 +1,4 @@
-const CACHE = 'mma-v4';
+const CACHE = 'mma-v5';
 const CORE = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (e) => {
