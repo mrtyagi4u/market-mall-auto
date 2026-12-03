@@ -232,15 +232,24 @@ export function initCar({ canvas, stage, hotspotLayer, onZone, onProgress, onRea
       camera.getWorldDirection(camDir);
       const pivotWorld = pivot.getWorldPosition(new THREE.Vector3());
       const centerDist = camera.position.distanceTo(pivotWorld);
+      const placed = [];
       for (const [key, a] of Object.entries(anchors)) {
         tmp.copy(a);
         pivot.localToWorld(tmp);
-        const behind = camera.position.distanceTo(tmp) > centerDist + 0.35;
+        const dist = camera.position.distanceTo(tmp);
+        const behind = dist > centerDist + 0.35;
         tmp.project(camera);
+        const x = (tmp.x * 0.5 + 0.5) * w, y = (-tmp.y * 0.5 + 0.5) * h;
         const el = hotspotEls[key];
-        el.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * w}px, ${(-tmp.y * 0.5 + 0.5) * h}px)`;
-        el.classList.toggle('hidden', behind || uniforms.uReveal.value < 0.98);
+        el.style.transform = `translate(${x}px, ${y}px)`;
+        placed.push({ el, x, y, dist, hide: behind || uniforms.uReveal.value < 0.98 });
       }
+      // On small screens dots can stack as the car turns; hide the farther one so every visible dot is tappable
+      placed.sort((p, q) => p.dist - q.dist);
+      placed.forEach((p, i) => {
+        if (!p.hide && placed.slice(0, i).some((q) => !q.hide && Math.hypot(p.x - q.x, p.y - q.y) < 34)) p.hide = true;
+        p.el.classList.toggle('hidden', p.hide);
+      });
     }
     pivot.updateMatrixWorld();
     uniforms.uInv.value.copy(pivot.matrixWorld).invert();
